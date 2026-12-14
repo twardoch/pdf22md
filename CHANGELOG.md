@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
 - **MkDocs documentation site** (`mkdocs.yml` + `docs/`) with Material theme covering installation, usage reference, and a detailed conversion quality/limitations guide
 - **PDF test fixture** (`test-resources/pdfs/README.pdf`) — minimal valid PDF with extractable text, enabling all 5 previously-skipped integration tests to run
 - **`docs/quality.md`** — comprehensive guide to conversion quality per method (PDFKit, Vision OCR, AI correction) with known limitations and workarounds
@@ -17,18 +18,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Heading-heuristic and OCR-cache documentation comments** in `FontStatistics` (frequency/rank-based `#`…`######` mapping) and `OCRCache` (SHA-256 content-addressed cache key and its invalidation behaviour)
 
 ### Fixed
+
 - Removed `continue-on-error: true` from CI workflow — tests now gate the build properly
 - Removed the broken `example-test` CI job that invoked a non-existent `example.sh`
 - Suppressed Package.swift warning about unhandled `Version.swift.template` file via `exclude:`
 - Relaxed overly strict image-count assertions in `testBasicConversion` and `testCustomDPI` for text-only PDF fixtures
 
 ### Changed
+
 - README status line updated to v1.7.0 with link to documentation site
 - `.gitignore` now guards in-repo OCR cache directories (`.cache/`, `*.ocrcache/`)
 
 ## [1.7.0] - 2026-01-27
 
 ### Added
+
 - **Progress Bar with ETA**: Real-time progress tracking for multi-page PDFs
   - New `ProgressTracker` utility with phase tracking (extraction, AI processing, generation)
   - Line-by-line progress: `Extracting page 3/10 ETA: 15s`
@@ -75,6 +79,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - PDFPageProcessor.swift: 317→150 lines
 
 ### Changed
+
 - **CLI Simplification (Issue #402)**: Removed `--optimized` and `--ultra-optimized` flags. Vision OCR is now enabled by default (use `--fast` to skip). Updated `--verbose` to show warnings instead of progress.
 - CLI output: suppress noisy PDFKit/CoreText stderr lines; show progress by default.
 - ProcessingOptions: added `showProgress` flag for CLI-controlled progress output.
@@ -84,6 +89,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **AI Processing**: All 3 AI code paths now use V3 multi-pass processor
 
 ### Fixed
+
 - **Apple Intelligence Context Overflow**: Pages with large text content (>4096 tokens) no longer fail with "context limit exceeded" errors
 - Proactive chunking prevents context errors before they occur
 - Unused variable warnings in `AppleIntelligenceProcessor` and `TextChunker`
@@ -91,6 +97,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Test Infrastructure**: Fixed 8 failing tests (Apple Intelligence availability, error messages, URL validation, missing test PDFs)
 
 ### Performance
+
 - **VectorGraphicsExtractor Optimization**: Reduced O(n²) grid scanning overhead
   - Doubled grid cell size: 100pt → 200pt (4x fewer cells)
   - Extract and cache text bounds once (avoid repeated PDFSelection calls)
@@ -99,6 +106,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - A4 page (595×842pt): 50 cells → 12 cells (76% reduction)
 
 ### Removed
+
 - `PDFMarkdownConverterOptimized` class - consolidated into main converter
 - `PDFMarkdownConverterUltraOptimized` class - consolidated into main converter
 - `PDFPageProcessorOptimized` class - unused after consolidation
@@ -106,6 +114,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.6.1] - 2026-01-11
 
 ### Added
+
 - **Batch Testing Script**: `example.sh` for comparing conversion methods
   - CLI options: `-q` quiet, `-t` timeout, `-m` methods, `-h` help
   - Timing information per conversion
@@ -113,6 +122,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Filters noisy system debug output
 
 ### Documentation
+
 - Added benchmark results comparing conversion methods:
   - ultra: 0-1s per file (fastest)
   - optimized: 0-1s per file
@@ -122,6 +132,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.6.0] - 2025-01-11
 
 ### Added
+
 - **Vision Framework OCR**: Added Apple Vision Framework integration for OCR text extraction from PDFs
   - New `VisionTextExtractor` class using `VNRecognizeTextRequest`
   - Dual text extraction: PDF text (via PDFKit) + Vision OCR text
@@ -152,6 +163,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Language Documentation**: Added supported OCR languages list to README
 
 ### Changed
+
 - **Documentation**: Complete rewrite of `README.md` with comprehensive project documentation (#2)
   - Added detailed feature descriptions and usage examples
   - Improved installation instructions for Homebrew tap
@@ -159,6 +171,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Updated project description to emphasize Swift implementation
 
 ### Added
+
 - **Makefile**: Comprehensive build automation with targets for building, installing, and packaging
 - **GitHub Actions**: Automated release workflow that creates DMG installers on version tags
 - **Proper XObject Image Extraction**: Implemented extraction of embedded images from PDF XObject streams
@@ -168,29 +181,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.4.2] - 2024-11-07
 
 ### Changed
-- **IMPLEMENTATION RENAMING**: 
+
+- **IMPLEMENTATION RENAMING**:
   - Renamed Objective-C implementation from `pdf22md-objc` to `pdf21md` (directory and binary)
   - Renamed Swift implementation binary from `pdf22md` to `pdf22md`
   - Updated all class prefixes from `PDF22MD` to `PDF21MD` in Objective-C implementation
   - Updated all build scripts and documentation to reflect new naming
 - **MAJOR CODEBASE RESTRUCTURING**: Complete reorganization into two self-contained implementations
-- **Dual Implementation Architecture**: 
+- **Dual Implementation Architecture**:
   - `pdf21md/`: Production-ready Objective-C implementation with full functionality
   - `pdf22md/`: Modern Swift library foundation with Swift Package Manager
 - **Shared Component Integration**: Moved shared components to implementation-specific directories:
   - `pdf21md/shared-core/`: FileSystemUtils, Constants, ErrorFactory, ConcurrencyManager
   - `pdf21md/shared-algorithms/`: ImageFormatDetection
-- **Build System Consolidation**: 
+- **Build System Consolidation**:
   - Created self-contained Makefile for Objective-C implementation
   - Simplified Swift Package Manager manifest for Swift implementation
   - Removed redundant root-level build scripts
 - **Import Path Updates**: Fixed all import statements to reference new shared component locations
-- **Documentation Overhaul**: 
+- **Documentation Overhaul**:
   - Updated main README.md to showcase dual implementation approach
   - Created comprehensive README.md for each implementation
   - Updated project structure to reflect new organization
 
 ### Added
+
 - **Self-Contained Implementations**: Both implementations now include their own:
   - Build systems (Makefile for ObjC, Package.swift for Swift)
   - Test resources and test suites
@@ -207,7 +222,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Modern Swift patterns ready for implementation
 
 ### Removed
-- **Eliminated Directory Redundancy**: 
+
+- **Eliminated Directory Redundancy**:
   - Removed obsolete `swift/`, `shared/`, `build/`, `test/` directories
   - Consolidated all functionality into two main implementation folders
 - **Cleaned Up Build Artifacts**:
@@ -216,17 +232,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Streamlined Structure**: Removed intermediate directories and scattered files
 
 ### Fixed
-- **Build System Issues**: 
+
+- **Build System Issues**:
   - Resolved module cache issues in Swift build.
   - Resolved duplicate main symbol errors in Objective-C build
   - Fixed import path references for shared components
   - Corrected Swift Package Manager manifest syntax errors
-- **File System Organization**: 
+- **File System Organization**:
   - Fixed relative path issues in shared component imports
   - Resolved compilation errors from directory restructuring
   - Ensured both implementations build and test successfully
 
 ### Added
+
 - **PDF22MDFileSystemUtils**: Unified file system operations consolidating scattered NSFileManager patterns
 - **PDF22MDConstants**: Centralized configuration constants eliminating magic numbers across 15+ files
 - Enhanced error handling with new file system error codes (InvalidPath, DirectoryNotFound, PermissionDenied)
@@ -263,11 +281,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **TODO**: Simplified checklist for the above work inserted into TODO.md.
 
 ### Changed
+
 - Restructured project with separate directories for each implementation (pdf21md, pdf22md)
 - Moved test files and resources to implementation-specific directories
 - Updated object file compilation commands in build scripts
 
 ### Improved
+
 - Build scripts now provide clearer guidance when Swift toolchain is corrupted
 - Swift build failures are handled more gracefully with specific remediation steps
 - Build process for pdf21md to resolve duplicate symbol errors
@@ -275,6 +295,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Conversion feedback with detailed status messages during operations
 
 ### Fixed
+
 - Duplicate symbol errors in pdf21md build process
 - Build script compatibility issues with object file handling
 - PDF processing hang issue with timeout implementation
@@ -283,6 +304,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Code Quality**: Removed unused `fontName` variable in `PDFPageProcessorOptimized` to silence compiler warnings.
 
 ### Removed
+
 - Legacy archived-old-implementation directory (2,000+ lines of obsolete code)
 - Duplicate build scripts (pdf21md/build.sh, release.sh, run-tests.sh)
 - Duplicate README files and documentation
@@ -295,6 +317,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Duplicate Swift build scripts** (pdf22md/build.sh, release.sh)
 
 ### Streamlined
+
 - **File system operations**: Consolidated NSFileManager patterns from 4+ files into PDF22MDFileSystemUtils (~150 lines eliminated)
 - **Configuration constants**: Centralized all magic numbers (144.0 DPI, 2.0 threshold, etc.) from 15+ files into PDF22MDConstants
 - **Asset management**: Updated PDF22MDAssetManager to use shared file utilities and constants
@@ -320,6 +343,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Professional project documentation standards
 
 ### Changed
+
 - **Architectural Modernization**: Complete rewrite of core components using modern Objective-C and Swift patterns
 - **Enhanced Font Analysis**: Improved heading detection algorithm with configurable thresholds
 - **Robust Asset Processing**: Smart image format selection with transparency detection and quality optimization
@@ -331,9 +355,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Project structure reorganized following professional standards
 
 ### Fixed
+
 - **Critical Build Issues**: Resolved all compilation errors in modern Objective-C implementation including:
   - Fixed designated initializer chain issues
-  - Resolved private instance variable access violations  
+  - Resolved private instance variable access violations
   - Fixed NSValue CGRect compatibility issues using NSData approach
   - Corrected deprecated UTType constant usage
   - Fixed method signature mismatches and unused variable warnings
@@ -362,11 +387,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Fixed API compatibility issues in error method naming
 
 ### Removed
+
 - Object files from repository root (moved to build directory)
 
 ## [1.0.0] - 2024-01-01
 
 ### Added
+
 - Initial release of pdf22md
 - PDF to Markdown conversion with parallel processing
 - Intelligent heading detection based on font size analysis
@@ -377,4 +404,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Comprehensive documentation
 
 ### Changed
+
 - **Swift Raster Extraction (Phase 1)**: Added `CGPDFImageExtractor` and integrated it into both page processors; now ignores tiny annotation icons and discards blank/white images to prevent false assets.

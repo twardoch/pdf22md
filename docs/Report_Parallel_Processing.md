@@ -94,13 +94,13 @@ Each parallel task runs inside an `@autoreleasepool` to keep memory usage from s
 
 ## 4. Performance Gains
 
-- **Multi-core Use**: Pages run on multiple CPU cores at once  
-- **Faster Conversion**: Speedup scales nearly linearly with core count on large documents  
-- **Controlled Memory**: Autorelease pools prevent leaks and bloat  
-- **Hardware Adaptation**: Automatically adjusts to available cores  
+- **Multi-core Use**: Pages run on multiple CPU cores at once
+- **Faster Conversion**: Speedup scales nearly linearly with core count on large documents
+- **Controlled Memory**: Autorelease pools prevent leaks and bloat
+- **Hardware Adaptation**: Automatically adjusts to available cores
 
 ## 5. Notes and Limits
 
-- **Thread Safety Required**: Shared data must be guarded with synchronization  
-- **Memory Trade-off**: More tasks mean more memory, but not unmanageable thanks to autorelease pools  
+- **Thread Safety Required**: Shared data must be guarded with synchronization
+- **Memory Trade-off**: More tasks mean more memory, but not unmanageable thanks to autorelease pools
 - **Disk I/O Can Slow Things Down**: Image saving speed depends on storage performance, not just CPU power

@@ -74,29 +74,30 @@ pdf22md -i ./pdfs --batch -o ./output -j 4 -v
 
 ### CLI Options
 
-| Option | Description |
-|--------|-------------|
-| `-i, --input` | Input PDF file or directory (default: stdin) |
-| `-o, --output` | Output Markdown file or directory (default: stdout) |
-| `-a, --assets` | Assets folder for extracted images |
-| `-d, --dpi` | DPI for rasterizing vector graphics (default: 144) |
-| `--fast` | Fast mode: use PDF text only, skip Vision OCR |
-| `--ai` | Enable AI text correction |
-| `--api` | AI API in format `model:api_key@base_url` |
-| `--languages` | Languages for Vision OCR (comma-separated ISO 639 codes) |
-| `--max-pages` | Maximum pages to process (default: all) |
-| `--threshold` | Vision text preference threshold (default: 1.5) |
-| `--password` | Password for encrypted PDF files |
-| `--batch` | Process all PDF files in input directory |
-| `-j, --jobs` | Parallel jobs for batch mode (default: 1) |
-| `-v, --verbose` | Show progress during conversion |
-| `-q, --quiet` | Suppress all non-error output |
-| `--optimized` | Use GCD implementation |
-| `--ultra-optimized` | Use aggressive optimization |
+| Option              | Description                                              |
+| ------------------- | -------------------------------------------------------- |
+| `-i, --input`       | Input PDF file or directory (default: stdin)             |
+| `-o, --output`      | Output Markdown file or directory (default: stdout)      |
+| `-a, --assets`      | Assets folder for extracted images                       |
+| `-d, --dpi`         | DPI for rasterizing vector graphics (default: 144)       |
+| `--fast`            | Fast mode: use PDF text only, skip Vision OCR            |
+| `--ai`              | Enable AI text correction                                |
+| `--api`             | AI API in format `model:api_key@base_url`                |
+| `--languages`       | Languages for Vision OCR (comma-separated ISO 639 codes) |
+| `--max-pages`       | Maximum pages to process (default: all)                  |
+| `--threshold`       | Vision text preference threshold (default: 1.5)          |
+| `--password`        | Password for encrypted PDF files                         |
+| `--batch`           | Process all PDF files in input directory                 |
+| `-j, --jobs`        | Parallel jobs for batch mode (default: 1)                |
+| `-v, --verbose`     | Show progress during conversion                          |
+| `-q, --quiet`       | Suppress all non-error output                            |
+| `--optimized`       | Use GCD implementation                                   |
+| `--ultra-optimized` | Use aggressive optimization                              |
 
 ### Supported Languages for OCR
 
 Common ISO 639-1 codes for `--languages`:
+
 - `en` - English (default)
 - `fr` - French
 - `de` - German
@@ -114,6 +115,7 @@ Multiple languages: `--languages en,fr,de`
 The `--api` option accepts a string in the format: `model:api_key@base_url`
 
 Examples:
+
 - OpenAI: `gpt-4o:sk-xxx@https://api.openai.com/v1`
 - Anthropic: `claude-3-haiku:sk-ant-xxx@https://api.anthropic.com/v1`
 - Local Ollama: `llama3:@http://localhost:11434/v1`
@@ -122,12 +124,12 @@ You can also set the `PDF22MD_API` environment variable instead of using `--api`
 
 ### Processing Modes
 
-| Mode | Flags | Description |
-|------|-------|-------------|
-| Standard | (default) | PDF + Vision OCR, selects best text |
-| Fast | `--fast` | PDF text only, fastest |
+| Mode          | Flags            | Description                          |
+| ------------- | ---------------- | ------------------------------------ |
+| Standard      | (default)        | PDF + Vision OCR, selects best text  |
+| Fast          | `--fast`         | PDF text only, fastest               |
 | AI (External) | `--ai --api ...` | PDF + Vision + AI correction via API |
-| AI (Local) | `--ai` | PDF + Vision + Apple Intelligence |
+| AI (Local)    | `--ai`           | PDF + Vision + Apple Intelligence    |
 
 ### In Code
 
@@ -161,10 +163,10 @@ try await converter.convertEnhanced()
 ## How It Works
 
 1. **PDF Text Extraction**: Always extracts text using PDFKit's `attributedString` (Fn)
-2. **Vision OCR** (unless `--fast`): Renders each page to image and runs Vision text recognition (Vn)
-3. **Text Selection**: If Vision text is significantly longer (>50% more), uses Vision text
-4. **AI Processing** (if `--ai`): Sequential sliding-window correction where each page is processed with context from the previous page
-5. **Markdown Generation**: Converts to Markdown with heading detection based on font sizes
+1. **Vision OCR** (unless `--fast`): Renders each page to image and runs Vision text recognition (Vn)
+1. **Text Selection**: If Vision text is significantly longer (>50% more), uses Vision text
+1. **AI Processing** (if `--ai`): Sequential sliding-window correction where each page is processed with context from the previous page
+1. **Markdown Generation**: Converts to Markdown with heading detection based on font sizes
 
 ## Requirements
 

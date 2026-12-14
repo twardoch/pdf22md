@@ -16,9 +16,9 @@ Throughout this book, you'll find step-by-step explanations, sample code snippet
 
 Before coding, set up your development environment for a Swift-based CLI tool on macOS. You have two options:
 
-* **Using Xcode:** Xcode includes a template for Command Line Tool projects. Open Xcode, choose *File → New Project*, select **Command Line Tool**, then choose Swift as the language. Xcode creates a `main.swift` file for you.
+- **Using Xcode:** Xcode includes a template for Command Line Tool projects. Open Xcode, choose *File → New Project*, select **Command Line Tool**, then choose Swift as the language. Xcode creates a `main.swift` file for you.
 
-* **Using Swift Package Manager (SwiftPM):** Create an executable Swift package via Terminal with `swift package init --type executable`. This generates a Swift package with a Sources folder containing a `main.swift`. You can open this package in Xcode or build/run it with SwiftPM commands. Ensure you have the macOS SDK available (by installing Xcode or Command Line Tools).
+- **Using Swift Package Manager (SwiftPM):** Create an executable Swift package via Terminal with `swift package init --type executable`. This generates a Swift package with a Sources folder containing a `main.swift`. You can open this package in Xcode or build/run it with SwiftPM commands. Ensure you have the macOS SDK available (by installing Xcode or Command Line Tools).
 
 Regardless of method, make sure you have Apple's Command Line Tools or Xcode installed, as they provide the Swift compiler and necessary SDKs.
 
@@ -53,7 +53,7 @@ PDFKit makes reading PDF files straightforward – it abstracts away file format
 
 Let's walk through basic PDF reading operations:
 
-* **Opening a PDF:** We saw `PDFDocument(url: fileURL)` above. This initializer returns an optional `PDFDocument?` – it's `nil` if the file can't be opened. Check for nil and handle errors appropriately:
+- **Opening a PDF:** We saw `PDFDocument(url: fileURL)` above. This initializer returns an optional `PDFDocument?` – it's `nil` if the file can't be opened. Check for nil and handle errors appropriately:
 
   ```swift
   if let pdfDoc = PDFDocument(url: fileURL) {
@@ -65,9 +65,9 @@ Let's walk through basic PDF reading operations:
 
   A `PDFDocument` can also be created from `Data`, but file URL is most common in CLI contexts.
 
-* **Basic Document Info:** Once open, get information like page count with the `pageCount` property. You can also access metadata if needed (`pdfDoc.documentAttributes` contains title/author info), but for parsing, pages are key.
+- **Basic Document Info:** Once open, get information like page count with the `pageCount` property. You can also access metadata if needed (`pdfDoc.documentAttributes` contains title/author info), but for parsing, pages are key.
 
-* **Accessing Pages:** Use `pdfDoc.page(at: index)` to get a `PDFPage` object. **Note:** PDFKit uses zero-based indexing. So `page(at: 0)` gives the first page, while `pageCount` is 1-based (if `pageCount == 10`, the last page is index 9). Always ensure the index is within bounds:
+- **Accessing Pages:** Use `pdfDoc.page(at: index)` to get a `PDFPage` object. **Note:** PDFKit uses zero-based indexing. So `page(at: 0)` gives the first page, while `pageCount` is 1-based (if `pageCount == 10`, the last page is index 9). Always ensure the index is within bounds:
 
   ```swift
   if let firstPage = pdfDoc.page(at: 0) {
@@ -78,7 +78,7 @@ Let's walk through basic PDF reading operations:
 
   Here we used `bounds(for: .mediaBox)` to get page dimensions. PDF pages define several boxes (media, crop, bleed, etc.), and `.mediaBox` is the full page size.
 
-* **Encrypted PDFs:** PDF documents can be password-protected. Check `pdfDoc.isEncrypted` to see if the PDF requires a password, then call `pdfDoc.unlock(withPassword: "password")` with the correct password. You can also query `pdfDoc.isLocked` before and after unlocking. Handle encrypted PDFs in your CLI tool (perhaps by prompting the user for a password):
+- **Encrypted PDFs:** PDF documents can be password-protected. Check `pdfDoc.isEncrypted` to see if the PDF requires a password, then call `pdfDoc.unlock(withPassword: "password")` with the correct password. You can also query `pdfDoc.isLocked` before and after unlocking. Handle encrypted PDFs in your CLI tool (perhaps by prompting the user for a password):
 
   ```swift
   if pdfDoc.isEncrypted && !pdfDoc.isUnlocked {
@@ -96,7 +96,7 @@ Extracting text is one of the most common PDF parsing tasks. PDFKit shines here 
 
 PDFKit provides high-level interfaces for text retrieval:
 
-* **Whole-document text:** `PDFDocument` has a `string` property that returns all text as a single string:
+- **Whole-document text:** `PDFDocument` has a `string` property that returns all text as a single string:
 
   ```swift
   if let allText = pdfDoc.string {
@@ -106,7 +106,7 @@ PDFKit provides high-level interfaces for text retrieval:
 
   This concatenates text from all pages. Be cautious with very large PDFs – it allocates one giant string.
 
-* **Per-page text:** Each `PDFPage` has a `string` property returning that page's text. Iterate through pages to gather text incrementally:
+- **Per-page text:** Each `PDFPage` has a `string` property returning that page's text. Iterate through pages to gather text incrementally:
 
   ```swift
   for i in 0..<pdfDoc.pageCount {
@@ -116,11 +116,11 @@ PDFKit provides high-level interfaces for text retrieval:
   }
   ```
 
-* **Preserving text attributes:** Use `PDFPage.attributedString` if you need style information (fonts, bold/italic, etc.). This returns an `NSAttributedString` containing text plus attributes. For plain text extraction, `string` usually suffices.
+- **Preserving text attributes:** Use `PDFPage.attributedString` if you need style information (fonts, bold/italic, etc.). This returns an `NSAttributedString` containing text plus attributes. For plain text extraction, `string` usually suffices.
 
-* **Searching within text:** PDFKit supports search via `PDFDocument.findString(_:)` which returns `PDFSelection` results. Use `selection?.string` to get context or `selection?.pages` to see locations.
+- **Searching within text:** PDFKit supports search via `PDFDocument.findString(_:)` which returns `PDFSelection` results. Use `selection?.string` to get context or `selection?.pages` to see locations.
 
-* **Selections by coordinates:** Extract text by coordinates with `PDFPage.selection(for: CGRect)` or related methods. This requires understanding PDF coordinate systems.
+- **Selections by coordinates:** Extract text by coordinates with `PDFPage.selection(for: CGRect)` or related methods. This requires understanding PDF coordinate systems.
 
 **Example – Dumping all text:**
 
@@ -171,20 +171,20 @@ Here's the approach to extract images from a PDF page:
    }
    ```
 
-2. **Get the desired page:** PDF pages in CGPDFDocument are 1-indexed:
+1. **Get the desired page:** PDF pages in CGPDFDocument are 1-indexed:
 
    ```swift
    let pageNumber = 1
    guard let cgPage = cgDoc.page(at: pageNumber) else { ... }
    ```
 
-3. **Get the page's dictionary:**
+1. **Get the page's dictionary:**
 
    ```swift
    guard let pageDict = cgPage.dictionary else { ... }
    ```
 
-4. **Get the Resources dictionary:**
+1. **Get the Resources dictionary:**
 
    ```swift
    var resDict: CGPDFDictionaryRef? = nil
@@ -192,7 +192,7 @@ Here's the approach to extract images from a PDF page:
    guard let resources = resDict else { ... }
    ```
 
-5. **Get the XObject dictionary:**
+1. **Get the XObject dictionary:**
 
    ```swift
    var xObjDict: CGPDFDictionaryRef? = nil
@@ -200,7 +200,7 @@ Here's the approach to extract images from a PDF page:
    guard let xObject = xObjDict else { ... }
    ```
 
-6. **Iterate over XObject entries and filter images:**
+1. **Iterate over XObject entries and filter images:**
 
    ```swift
    CGPDFDictionaryApplyBlock(xObject) { key, object, _ in
@@ -219,7 +219,7 @@ Here's the approach to extract images from a PDF page:
    }
    ```
 
-7. **Extract image data from the stream:**
+1. **Extract image data from the stream:**
 
    ```swift
    var format: CGPDFDataFormat = .raw
@@ -229,7 +229,7 @@ Here's the approach to extract images from a PDF page:
    }
    ```
 
-8. **Convert or save the image data:**
+1. **Convert or save the image data:**
 
    ```swift
    try? imageData.write(to: URL(fileURLWithPath: "outputImage.jpg"))
@@ -299,10 +299,10 @@ A CLI tool could loop through pages, find all image XObjects, retrieve data, det
 
 ### 5.5 Handling Edge Cases
 
-* **No images on a page:** XObject dictionary might be empty or nonexistent
-* **Multiple images:** Code catches them all via apply block
-* **Image format issues:** Raw format files might not be directly viewable
-* **Performance:** Be mindful of memory usage with image-heavy PDFs
+- **No images on a page:** XObject dictionary might be empty or nonexistent
+- **Multiple images:** Code catches them all via apply block
+- **Image format issues:** Raw format files might not be directly viewable
+- **Performance:** Be mindful of memory usage with image-heavy PDFs
 
 ## Chapter 6: PDFKit vs CoreGraphics – Choosing the Right Tool
 
@@ -320,18 +320,20 @@ A CLI tool could loop through pages, find all image XObjects, retrieve data, det
 
 **When to Use What:**
 
-* Use **PDFKit** for:
-  * Quick text extraction or searching
-  * Basic metadata and page count
-  * Page manipulation or annotations
-  * Rendering pages to images
-  * Any scenario with high-level API support
+- Use **PDFKit** for:
 
-* Use **CoreGraphics** for:
-  * Extracting content PDFKit doesn't surface
-  * Fine-grained control over PDF content streams
-  * Edge case performance optimization
-  * Non-Apple platform compatibility
+  - Quick text extraction or searching
+  - Basic metadata and page count
+  - Page manipulation or annotations
+  - Rendering pages to images
+  - Any scenario with high-level API support
+
+- Use **CoreGraphics** for:
+
+  - Extracting content PDFKit doesn't surface
+  - Fine-grained control over PDF content streams
+  - Edge case performance optimization
+  - Non-Apple platform compatibility
 
 Often, you'll use both – PDFKit for text and CoreGraphics for images.
 
@@ -339,41 +341,43 @@ Often, you'll use both – PDFKit for text and CoreGraphics for images.
 
 ### 7.1 Performance Considerations
 
-* **Process Only What You Need:** Use random access to pages. Don't loop unnecessarily through entire documents.
-* **Avoid Repeated Expensive Calls:** Cache results when possible.
-* **Use Autorelease Pools:** Wrap iterations in autoreleasepool blocks for long-running loops.
-* **Large Data Handling:** Write large data to files promptly rather than accumulating in memory.
-* **Leverage PDFKit's Features:** Extract text once and process externally for better performance.
+- **Process Only What You Need:** Use random access to pages. Don't loop unnecessarily through entire documents.
+- **Avoid Repeated Expensive Calls:** Cache results when possible.
+- **Use Autorelease Pools:** Wrap iterations in autoreleasepool blocks for long-running loops.
+- **Large Data Handling:** Write large data to files promptly rather than accumulating in memory.
+- **Leverage PDFKit's Features:** Extract text once and process externally for better performance.
 
 ### 7.2 Memory Management
 
-* **Release PDFs When Done:** Set references to nil when finished.
-* **Beware of Large Object Lifetimes:** Process one PDF at a time to avoid memory spikes.
-* **CoreGraphics Streams:** Handle CFData carefully – write to file promptly.
-* **No Modify in Place:** CoreGraphics is read-only. PDFKit modifications create new structures.
+- **Release PDFs When Done:** Set references to nil when finished.
+- **Beware of Large Object Lifetimes:** Process one PDF at a time to avoid memory spikes.
+- **CoreGraphics Streams:** Handle CFData carefully – write to file promptly.
+- **No Modify in Place:** CoreGraphics is read-only. PDFKit modifications create new structures.
 
 ### 7.3 Error Handling and Edge Cases
 
-* **Graceful Handling of Bad PDFs:** Code defensively with guards/ifs.
-* **Encrypted PDFs:** Detect encryption and handle password prompts.
-* **Unicode and Encoding:** PDFKit usually handles encoding properly.
-* **Image Color Spaces:** Handle non-standard color spaces appropriately.
-* **Logging and Progress:** Provide feedback for long operations.
-* **Testing on Various PDFs:** Test with diverse PDF types.
-* **Cleanup:** Handle partial outputs on errors.
+- **Graceful Handling of Bad PDFs:** Code defensively with guards/ifs.
+- **Encrypted PDFs:** Detect encryption and handle password prompts.
+- **Unicode and Encoding:** PDFKit usually handles encoding properly.
+- **Image Color Spaces:** Handle non-standard color spaces appropriately.
+- **Logging and Progress:** Provide feedback for long operations.
+- **Testing on Various PDFs:** Test with diverse PDF types.
+- **Cleanup:** Handle partial outputs on errors.
 
 ### 7.4 Example: Complete CLI Tool
 
 A complete CLI tool would:
+
 1. Parse arguments for input PDF, output directory, options
-2. Open PDF with PDFDocument and/or CGPDFDocument
-3. Extract text incrementally to file or stdout
-4. Extract images with meaningful naming
-5. Handle errors gracefully
-6. Manage memory carefully
-7. Flush file handles and exit
+1. Open PDF with PDFDocument and/or CGPDFDocument
+1. Extract text incrementally to file or stdout
+1. Extract images with meaningful naming
+1. Handle errors gracefully
+1. Manage memory carefully
+1. Flush file handles and exit
 
 Example run:
+
 ```
 $ pdfparser --text --images input.pdf --output-dir out
 ```
@@ -387,9 +391,10 @@ This tutorial covered harnessing Swift on macOS for command-line PDF parsing, fo
 With this knowledge, you can build powerful PDF processing tools. Consider extending to annotations, form data, or PDF creation, or integrate into larger macOS apps.
 
 **Sources:**
-* Apple Developer Documentation – PDFKit and CoreGraphics References
-* Nutrient Blog – PDF Text Extraction and Image Extraction articles
-* Stack Overflow – PDFKit usage Q&A
-* smittytone.net – macOS CLI tool best practices
-* Tech Holding Blog – iOS PDFKit overview
-* PSPDFKit/Nutrient Articles – PDFKit vs advanced PDF SDK features
+
+- Apple Developer Documentation – PDFKit and CoreGraphics References
+- Nutrient Blog – PDF Text Extraction and Image Extraction articles
+- Stack Overflow – PDFKit usage Q&A
+- smittytone.net – macOS CLI tool best practices
+- Tech Holding Blog – iOS PDFKit overview
+- PSPDFKit/Nutrient Articles – PDFKit vs advanced PDF SDK features

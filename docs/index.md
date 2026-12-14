@@ -24,7 +24,7 @@ pdf22md -i scanned.pdf -o cleaned.md --ai \
 ## Requirements
 
 | Component | Minimum |
-|-----------|---------|
+| --------- | ------- |
 | macOS     | 12.0    |
 | Swift     | 5.7     |
 | Xcode CLT | any     |

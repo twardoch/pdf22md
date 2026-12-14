@@ -17,9 +17,9 @@
 ### Next Focus Areas
 
 1. **Performance** - VectorGraphicsExtractor optimization, memory profiling
-2. **Output Formats** - HTML, plain text, JSON output options
-3. **Local AI** - Ollama/llama.cpp support for offline processing
-4. **Configuration** - TOML config file support
+1. **Output Formats** - HTML, plain text, JSON output options
+1. **Local AI** - Ollama/llama.cpp support for offline processing
+1. **Configuration** - TOML config file support
 
 ### Future Considerations
 

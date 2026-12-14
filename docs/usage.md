@@ -8,62 +8,62 @@ pdf22md [-i input.pdf] [-o output.md] [-a assets/] [options]
 
 If `-i` is omitted, pdf22md reads from stdin. If `-o` is omitted, Markdown is written to stdout.
 
----
+______________________________________________________________________
 
 ## Options
 
 ### Input / Output
 
-| Flag | Description |
-|------|-------------|
-| `-i, --input <path>` | Input PDF file path |
-| `-o, --output <path>` | Output Markdown file path |
-| `-a, --assets <path>` | Directory for extracted images |
-| `-p, --password <pwd>` | Password for encrypted PDFs |
+| Flag                   | Description                    |
+| ---------------------- | ------------------------------ |
+| `-i, --input <path>`   | Input PDF file path            |
+| `-o, --output <path>`  | Output Markdown file path      |
+| `-a, --assets <path>`  | Directory for extracted images |
+| `-p, --password <pwd>` | Password for encrypted PDFs    |
 
 ### Processing mode
 
-| Flag | Description |
-|------|-------------|
-| _(default)_ | PDF text + Vision OCR |
-| `--fast` | PDF text only — no Vision OCR |
+| Flag        | Description                   |
+| ----------- | ----------------------------- |
+| _(default)_ | PDF text + Vision OCR         |
+| `--fast`    | PDF text only — no Vision OCR |
 
 ### AI correction
 
-| Flag | Description |
-|------|-------------|
-| `--ai` | Enable AI text correction |
-| `--api <config>` | API config: `model:key@base_url` |
-| `--apis <configs>` | Multiple APIs separated by `;` |
-| `--ai-prompt <file>` | Custom prompt template (JSON) |
-| `--dry-run` | Preview without writing output |
+| Flag                 | Description                      |
+| -------------------- | -------------------------------- |
+| `--ai`               | Enable AI text correction        |
+| `--api <config>`     | API config: `model:key@base_url` |
+| `--apis <configs>`   | Multiple APIs separated by `;`   |
+| `--ai-prompt <file>` | Custom prompt template (JSON)    |
+| `--dry-run`          | Preview without writing output   |
 
 ### OCR options
 
-| Flag | Default | Description |
-|------|---------|-------------|
-| `--languages <codes>` | `en` | ISO 639 codes, comma-separated |
-| `--threshold <n>` | `1.5` | Vision preference ratio over PDFKit |
-| `--no-cache` | — | Disable OCR result caching |
-| `--dpi <n>` | `144` | DPI for vector rasterisation |
+| Flag                  | Default | Description                         |
+| --------------------- | ------- | ----------------------------------- |
+| `--languages <codes>` | `en`    | ISO 639 codes, comma-separated      |
+| `--threshold <n>`     | `1.5`   | Vision preference ratio over PDFKit |
+| `--no-cache`          | —       | Disable OCR result caching          |
+| `--dpi <n>`           | `144`   | DPI for vector rasterisation        |
 
 ### Batch mode
 
-| Flag | Description |
-|------|-------------|
-| `--batch` | Process all PDFs in input directory |
-| `-j, --jobs <n>` | Parallel job count (default: CPU count) |
-| `--max-pages <n>` | Limit pages processed per file |
+| Flag              | Description                             |
+| ----------------- | --------------------------------------- |
+| `--batch`         | Process all PDFs in input directory     |
+| `-j, --jobs <n>`  | Parallel job count (default: CPU count) |
+| `--max-pages <n>` | Limit pages processed per file          |
 
 ### Output control
 
-| Flag | Description |
-|------|-------------|
+| Flag            | Description                       |
+| --------------- | --------------------------------- |
 | `-v, --verbose` | Show warnings and AI input/output |
-| `-q, --quiet` | Suppress non-error output |
-| `--progress` | Show per-page progress with ETA |
+| `-q, --quiet`   | Suppress non-error output         |
+| `--progress`    | Show per-page progress with ETA   |
 
----
+______________________________________________________________________
 
 ## Examples
 
@@ -130,7 +130,7 @@ pdf22md --batch -i ./pdfs/ -o ./output/ -a ./assets/ -j 4
 pdf22md -i confidential.pdf -o output.md --password "s3cr3t"
 ```
 
----
+______________________________________________________________________
 
 ## Prompt template (AI customisation)
 
@@ -142,7 +142,7 @@ See `pdf22md/examples/` for the bundled templates:
 - `academic-prompt.json` — preserves citations, formulae references
 - `legal-prompt.json` — preserves clause numbering and defined terms
 
----
+______________________________________________________________________
 
 ## Troubleshooting
 

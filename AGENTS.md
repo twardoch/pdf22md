@@ -14,10 +14,10 @@
 Before generating any response, assume your first instinct is wrong. Apply chain-of-thought reasoning:
 
 1. **Problem Analysis**: What exactly are we solving and why?
-2. **Constraints**: What limitations must we respect?
-3. **Solution Options**: 2-3 viable approaches with trade-offs?
-4. **Edge Cases**: What could go wrong and how do we handle it?
-5. **Test Strategy**: How will we verify this works correctly?
+1. **Constraints**: What limitations must we respect?
+1. **Solution Options**: 2-3 viable approaches with trade-offs?
+1. **Edge Cases**: What could go wrong and how do we handle it?
+1. **Test Strategy**: How will we verify this works correctly?
 
 Your first response should be what you'd produce after finding and fixing three critical issues.
 
@@ -95,24 +95,24 @@ pdf22md/
 ### Processing Pipeline
 
 1. **PDF Loading**: Open PDF with PDFKit, handle password protection
-2. **Text Extraction**: PDFKit first, Vision OCR fallback for scanned docs
-3. **Font Analysis**: Detect headings via frequency analysis
-4. **Image Extraction**: XObject streams + vector rasterization
-5. **AI Processing**: Optional LLM-based text correction
-6. **Markdown Generation**: Convert elements to formatted output
+1. **Text Extraction**: PDFKit first, Vision OCR fallback for scanned docs
+1. **Font Analysis**: Detect headings via frequency analysis
+1. **Image Extraction**: XObject streams + vector rasterization
+1. **AI Processing**: Optional LLM-based text correction
+1. **Markdown Generation**: Convert elements to formatted output
 
 ### Three Engines
 
 1. **Standard** (`PDFMarkdownConverter.swift`): async/await + TaskGroup
-2. **Optimized** (`PDFMarkdownConverterOptimized.swift`): GCD-based
-3. **Ultra-Optimized** (`PDFMarkdownConverterUltraOptimized.swift`): NSString + low-level
+1. **Optimized** (`PDFMarkdownConverterOptimized.swift`): GCD-based
+1. **Ultra-Optimized** (`PDFMarkdownConverterUltraOptimized.swift`): NSString + low-level
 
 ## Verification Workflow
 
 1. **Build**: `swift build -c release` or `make build`
-2. **Test**: `swift test` or `make test`
-3. **Run**: `./pdf22md/.build/release/pdf22md -i test.pdf -o test.md`
-4. **Batch test**: `./example.sh` (tests all 4 methods)
+1. **Test**: `swift test` or `make test`
+1. **Run**: `./pdf22md/.build/release/pdf22md -i test.pdf -o test.md`
+1. **Batch test**: `./example.sh` (tests all 4 methods)
 
 ### Before Submitting Changes
 
@@ -136,6 +136,7 @@ Rethink your approach if you're:
 ## File Size Guidelines
 
 Current state (needs refactoring):
+
 - `PDFMarkdownConverter.swift`: 393 lines → split FontAnalyzer, MarkdownGenerator
 - `main.swift`: 321 lines → extract ProcessingOptions builder
 - `PDFPageProcessor.swift`: 317 lines → split TextExtractor, VectorGraphicsExtractor
@@ -144,13 +145,13 @@ Target: No file exceeds 200 lines of actual logic.
 
 ## Documentation to Maintain
 
-| File | Purpose |
-|------|---------|
-| `README.md` | Purpose, installation, usage (≤250 lines) |
-| `CHANGELOG.md` | Release notes (accumulative) |
-| `TASKS.md` | PRD/specification with epoch links |
-| `TODO.md` | Flat `- [ ]` actionable items |
-| `WORK.md` | Work progress and test results |
+| File           | Purpose                                   |
+| -------------- | ----------------------------------------- |
+| `README.md`    | Purpose, installation, usage (≤250 lines) |
+| `CHANGELOG.md` | Release notes (accumulative)              |
+| `TASKS.md`     | PRD/specification with epoch links        |
+| `TODO.md`      | Flat `- [ ]` actionable items             |
+| `WORK.md`      | Work progress and test results            |
 
 ## Testing Standards
 
@@ -212,19 +213,19 @@ swift build -c release && swift test && ./example.sh -q
 ### /work
 
 1. Read `TODO.md` and `TASKS.md`
-2. Work on highest-priority incomplete item
-3. Write test first, then implement
-4. Verify with `swift test` and manual test
-5. Update `WORK.md` with progress
-6. Mark item complete in `TODO.md`
+1. Work on highest-priority incomplete item
+1. Write test first, then implement
+1. Verify with `swift test` and manual test
+1. Update `WORK.md` with progress
+1. Mark item complete in `TODO.md`
 
 ### /report
 
 1. Run tests and document results
-2. Update `CHANGELOG.md` with changes
-3. Clean completed items from `TODO.md`
-4. Update version in `Version.swift` if releasing
+1. Update `CHANGELOG.md` with changes
+1. Clean completed items from `TODO.md`
+1. Update version in `Version.swift` if releasing
 
----
+______________________________________________________________________
 
 **Project Scope (One Sentence)**: Convert PDF files to clean Markdown with parallel processing, Vision OCR for scanned documents, and optional AI text correction.

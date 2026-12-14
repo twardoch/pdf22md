@@ -1,6 +1,6 @@
 Sure! Here's a cleaned-up and simplified version of the README.md file, with artificial fluff removed and the tone made more direct and lively, while preserving all useful information:
 
----
+______________________________________________________________________
 
 # pdf22md
 
@@ -108,11 +108,11 @@ pdf22md/
 
 Pull requests are welcome. For major changes, open an issue first.
 
-1. Fork the repo  
-2. Create your feature branch: `git checkout -b feature/AmazingFeature`  
-3. Commit your changes: `git commit -m 'Add some AmazingFeature'`  
-4. Push to the branch: `git push origin feature/AmazingFeature`  
-5. Open a pull request
+1. Fork the repo
+1. Create your feature branch: `git checkout -b feature/AmazingFeature`
+1. Commit your changes: `git commit -m 'Add some AmazingFeature'`
+1. Push to the branch: `git push origin feature/AmazingFeature`
+1. Open a pull request
 
 ## License
 
@@ -138,6 +138,6 @@ See `CHANGELOG.md` for version history.
 
 Found a bug or have a question? [Open an issue on GitHub](https://github.com/twardoch/pdf22md/issues).
 
---- 
+______________________________________________________________________
 
 Let me know if you want a version tailored for a specific audience (e.g. developers, general users, etc.).

@@ -43,16 +43,16 @@ The project root contains documentation, build scripts, and the main Swift imple
 ## Development Workflow
 
 1. Fork the repository on GitHub
-2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/pdf22md.git`
-3. Create a branch: `git checkout -b feature/your-feature-name` or `bugfix/issue-number`
-4. Implement changes following technical requirements
-5. Add or update tests
-6. Run tests: `./test.sh`
-7. Build project: `make build`
-8. Update documentation if needed (`README.md`, `CHANGELOG.md`)
-9. Commit changes with clear messages
-10. Push to your fork: `git push origin feature/your-feature-name`
-11. Open pull request to `main` branch
+1. Clone your fork: `git clone https://github.com/YOUR_USERNAME/pdf22md.git`
+1. Create a branch: `git checkout -b feature/your-feature-name` or `bugfix/issue-number`
+1. Implement changes following technical requirements
+1. Add or update tests
+1. Run tests: `./test.sh`
+1. Build project: `make build`
+1. Update documentation if needed (`README.md`, `CHANGELOG.md`)
+1. Commit changes with clear messages
+1. Push to your fork: `git push origin feature/your-feature-name`
+1. Open pull request to `main` branch
 
 ## Where to Contribute
 
@@ -66,20 +66,21 @@ The project root contains documentation, build scripts, and the main Swift imple
 ### Guidelines
 
 1. Use modern Swift features appropriately
-2. Maintain backward compatibility
-3. Comment complex logic clearly
-4. Test with diverse PDF samples
+1. Maintain backward compatibility
+1. Comment complex logic clearly
+1. Test with diverse PDF samples
 
 ## Reporting Issues
 
 Open issues on [GitHub](https://github.com/twardoch/pdf22md/issues) with:
+
 - Steps to reproduce
 - Expected behavior
 - Environment details
 
 ## Code of Conduct
 
-Follow the [Code of Conduct](CODE_OF_CONDUCT.md). 
+Follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
